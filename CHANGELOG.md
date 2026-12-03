@@ -3,7 +3,7 @@
 All notable changes to IPTV AiSubs, newest first. The number in parentheses is the build number
 shown in the app under Settings and in the web interface sidebar.
 
-## 2.6.3 (4115)
+## 2.6.3 (4116)
 
 This release brings selectable player layouts — Floating dock, Cinema, Streaming and Classic+ — with every button free to move, native Usenet with your own indexers and SABnzbd, a built-in WireGuard VPN for folders, providers and servers, and private list favorites that collect channels and whole folders from any provider. Lists wrap around on TV, a new provider's live channels are ready first, and recordings and downloads can go to a USB drive.
 
