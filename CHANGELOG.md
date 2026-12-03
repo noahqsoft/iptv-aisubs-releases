@@ -3,6 +3,75 @@
 All notable changes to IPTV AiSubs, newest first. The number in parentheses is the build number
 shown in the app under Settings and in the web interface sidebar.
 
+## 2.6.3 (4115)
+
+This release brings selectable player layouts — Floating dock, Cinema, Streaming and Classic+ — with every button free to move, native Usenet with your own indexers and SABnzbd, a built-in WireGuard VPN for folders, providers and servers, and private list favorites that collect channels and whole folders from any provider. Lists wrap around on TV, a new provider's live channels are ready first, and recordings and downloads can go to a USB drive.
+
+## New Feature
+
+### Player layouts
+
+- **Player layouts:** besides the Classic bar, the player can use the Floating dock, Cinema, Streaming or Classic+ layout, chosen separately for live TV and for films and series (Quick settings → Display, Settings, or the WebUI's Control bar page). Classic stays the default.
+  - **Floating dock:** a compact card at the bottom with the channel, the programme, its progress and the buttons, in Dark or Neon.
+  - **Cinema:** a large title at the top, a thin progress line and a few buttons; Down (⋯ on a phone) opens a second row with the rest.
+  - **Streaming:** a large title and big buttons at the bottom (Channels, TV guide, AI subtitles, Settings). Down opens your recently watched channels on live TV, and on a series the playing season's episodes, with the previous and the next season at the row's ends.
+  - **Classic+:** the classic top bar, middle and bottom bar, with every button free to move.
+- **Arrange the buttons freely:** each layout has its own editor (Quick settings → Display → Controls shown on picture, or the WebUI's Control bar page). Move any button to any row, to its left or right side; on Classic+ the playback and Reload can go to the middle. Speed, Download and Rating are buttons like the others, so they move and switch off too. The clock moves as well: to any row, or before or after the title; on Classic it has three places.
+- Five button sizes per layout, Classic included (Large, Medium, Small, Tiny, Mini), and a switch for every player control, the Quality and the Subtitles & audio menus and the Streaming buttons included.
+
+### Usenet
+
+- **Native Usenet:** the app itself fetches the articles from your news server and opens RAR and 7z releases — RAR inside RAR or 7z, password-protected 7z with the release's password — with the parts in the right order, and it gets past a few missing articles. While a release opens, Details shows what it is doing. An addon's Usenet streams play on the same engine.
+- **Your own indexers and news servers:** add your newznab indexers and news servers (WebUI → Network & integrations → Usenet), no addon needed. The Sources list searches the indexers in parallel, by the title's ID and by its name, and the built-in Usenet can take any place in the Sources order. Up to five news servers and five indexers, one tab each: a piece the main server lacks comes from the next one, so a block account on another backbone helps with taken-down releases.
+- **SABnzbd:** a Usenet release's sheet gets Send to SABnzbd. The app fetches the NZB on the device and uploads it, so SABnzbd needs no indexer key, and your server downloads and unpacks the whole release at the line's full speed. Before a send, a sample check holds back a release too incomplete to finish; Send anyway is there if you want it. SABnzbd's own page shows the queue with progress, size, time left and speed, a Cancel for each download, and the latest finished and failed jobs. It can be a menu item and a Library tile.
+- **Check on a Usenet release's sheet:** whether every piece is still on your news servers (a sample, nothing downloaded), then the file's tracks, its video (codec, resolution, HDR, frame rate), the NZB and the archive's layout — or why it could not be opened.
+
+### Built-in VPN (WireGuard)
+
+- **VPN profiles:** add your WireGuard configurations as VPN profiles (WebUI → Network & integrations → VPN, or the app's settings) and give one to a private list's folder, a provider, or an Xtream provider's server. A folder's VPN connects when you open the folder; a server's VPN follows whichever server is the main one. It runs only for that provider's own TV and VOD, and local network addresses (a NAS, SMB) stay outside the tunnel. The new provider form can set the VPN too, and it is up before the first import.
+- **VPN speed test:** from a folder's long-OK menu or the WebUI's VPN page, pick a channel and a few VPNs (no VPN included). Each is tested on the device's own line, and a working result can be made the folder's, the main server's or the provider's VPN.
+- **VPN label and details:** while a VPN runs, the live preview's info box shows "VPN" and the profile, and the menu's VPN item opens what the app knows: the state and what connected it, the server, the tunnel's addresses, DNS and routes, the last handshake and the traffic. No key is shown. Stream info and the channel info show the profile, its state and its server.
+- VPN profiles go into the backup, and all of them can be exported to one file and imported, a WireGuard `.conf` too.
+
+### Private lists and favorites
+
+- **Private list favorites from any provider:** a private list's favorite folders can hold channels and whole folders from any of your providers (Xtream, Stalker, M3U or another private list). They show when you switch to that private list's Favorites. Add them in the WebUI under Favorites → + Add, by folder or by searching channels.
+- **Copied favorite folders follow their source:** a whole folder copied into the favorites follows its source folder. New channels come in at each refresh and removed ones go out, while a channel you took out yourself stays out. Its long-OK menu has the source folder's rows: EPG order, Deep search, Check links, VPN and VPN test.
+- **Ad filter for private list channels:** some free addresses hand out the real stream only now and then and an ad the rest of the time. Switch on Ad filter in the channel's editor (WebUI → Private lists → ✎ → Advanced): the player accepts only the real stream, asks the address again when an ad comes, and stays on the real stream's server while you watch. Off by default.
+- **Big private lists in parts:** a list with more than 20,000 channels continues in further private lists ("– part 2", "– part 3"…, up to ten), and a file or address up to 48 MB is read.
+
+## Added
+
+- **Lists wrap around on TV:** Down on the last row goes to the first, Up on the first row to the last, in the channel and folder lists, the folder column, the country bar, the Quick list and the TV guide. A held button stops at the end. Settings → Interface & controls → Layout & appearance → Navigation & previews → Lists wrap around.
+- **Episodes as S01E01** on screen everywhere: detail pages, Discover, posters, the TV guide and the player.
+- **Rating for files from the file browser:** the player looks the file's name up on TMDB, so the Rating button works for SMB, WebDAV and local files too.
+- **M3U lists: Kodi 22 DRM lines** (`inputstream.adaptive.drm`): channels whose key comes only in that line now play.
+- **DRM details:** Stream info shows a protected channel's DRM system and level, where its key comes from, the license state, the encryption and HDCP; the channel info can show the DRM system too.
+- **Recordings and downloads to a USB drive:** the drive's app folder can be chosen directly in the app and on the WebUI, with no system folder picker. Uninstalling the app deletes those files.
+- **Downloads from Usenet, and to WebDAV:** the Download button works on Usenet releases, and any WebDAV server can be a download target; the file goes up while it downloads, in the background with a notification.
+- **Backups carry the player's look** (layouts, button places and sizes, clock), and it can be restored on its own.
+- **WebUI:** several folders at once from another list, an editable channel position in private lists, private lists' order and bulk delete, and channel search in Favorites → + Add.
+
+## Changed
+
+- **Faster first load:** a new provider's live channels are usable first, its films and series load in the background, and a dead server gives up within seconds.
+- **Refresh rate on TV:** the display follows the frame rate the channel declares (25 interlaced → 50 Hz), with one switch per channel start, and the TV says what it matched. While you browse channels the broadcast's rate stays.
+- **Player long-OK menus** are the same as in the lists, with every row.
+- **Smaller backups:** the backup is packed, so the file is much smaller and a big one no longer runs out of memory. A backup made with this version restores in 2.6.3 or later.
+- **A new install starts with a fresh look:** the Original navy–cyan colours, the Oxanium font, futuristic Library artwork and the Streaming player layout for live TV and for films. Existing installs keep their settings.
+- **Faster downloads to SMB:** several writes travel at once, about two to three times faster.
+- **Cloud sync waits for playback:** no automatic sync round runs while something plays or loads to play.
+- **Speed** shows only where it works: not while Dolby or DTS goes undecoded to the TV or receiver.
+- **Sources:** addon source rows have no filler characters, always show the source line and up to six lines of description; the list opens with the focus on its filter chip, and the chosen addon chip stays when you come back.
+- The subtitle button shows the number of subtitles; the separate CC badge is gone.
+- **Channel info** stays for its set time from the first picture, not from the zap.
+- The clock shows a dot between the date and the time, and the focused button in the player's bar is drawn above its neighbours (community requests).
+- **WebUI:** an icon-rail menu on desktop that opens on a click, with a search icon; two-column Lists & folders, Favorites and Private lists pages; Search in columns; List changes with the newest first; the VPN pages as separate menu items.
+
+## Fixed
+
+- Stability, Live Sport, DASH live channels, SMB, server switching, refresh rate switching, live preview, E-AC-3 audio on phones, country detection, List changes, expiry warning, the phone's player bar, translations.
+
 ## 2.6.2 (3966)
 
 This release reworks recording: a red dot and a window for the running recordings, scheduled recordings that start in the player, ask before they take the live picture, wake the box in time and carry on after an update or a power cut. Private lists grow up with M3U import, refresh reports, deep search, backup servers that take over and Free-TV's lists. The player gets an AI info box, AI subtitles on DRM live channels, live captions detected by themselves, a quality that follows your connection, and a faster timeshift.
