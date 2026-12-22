@@ -3,6 +3,109 @@
 All notable changes to IPTV AiSubs, newest first. The number in parentheses is the build number
 shown in the app under Settings and in the web interface sidebar.
 
+## 2.6.4 (4409)
+
+This release adds live channels from web pages to your private lists, a VPN for each channel, YouTube live channels inside the app, and a page of its own for subtitle translation, with a voice that reads the subtitles aloud. You choose what the EPG shows, colour the app on the TV's real picture, and save nearly every setting in a backup.
+
+If you use Soniox, please update before January 15, 2027: from that day Soniox accepts only the new sign-in, which this version already uses.
+
+## New Feature
+
+### Channels from web pages
+
+- **Live channels from a web page:** on the WebUI, a private list's + Add has a Web page / JSON tab. Give it the address of a live page: it finds the streams there, tries them, and lists what plays with its quality; tick the ones you want. An overview page gives its channels' pages, and one scan can add them all. Where a page hands out a new address every time, the channel asks for it at each start. Where only the page's own player can start the stream, the page opens in a hidden browser on the device: the first start can take 10–20 seconds, switching back takes a second or two.
+- **Sign-in window:** for pages that play only after signing in. It opens on the WebUI, with nothing to do on the TV. The sign-in stays on that device, and the window can keep the e-mail and password, encrypted, and fill them in next time. Google sign-in does not work in it. Where a site checks the browser first (Cloudflare), switch on Plain browser and do the check yourself.
+- **Stream sniff:** in the Sign in window of the channel search, start a video and the streams it plays are collected. One button adds them to the search results.
+- **Protected channels:** a licence that runs out during live playback is renewed by itself. The channel's row in the private list shows a DRM badge, and its editor shows how long the page's licence is good.
+
+### Finding channels for private lists
+
+- **iptv-org with websites:** + Add › iptv-org shows each channel once, with its streams and its official website; a stream found on the website through Sign in joins the channel's row. The main channels of a country come first. Every choice filters the list at once, the menus show how many channels they leave, and geo-blocked channels can be left out or listed alone. Free-TV can show only the channels that iptv-org does not have.
+- **GitHub tab:** finds channel lists in public GitHub projects and Gists, also from the channel names of a folder; logos and EPG IDs come along.
+- **Link checker:** checks the ticked links, or a single stream, on the iptv-org and Free-TV tabs, and shows why a server refused a link.
+- **Web sources in Maintenance:** a private list's Maintenance can take channels from web sources too.
+
+### VPN
+
+- **VPN per channel:** a channel can have its own VPN; without one it uses its favorite folder's, its folder's or its provider's. One favorite folder can mix channels from several countries, each on its own VPN. Opening a channel connects its VPN first, and the screen says which one; channels on the same VPN switch without reconnecting. Set it with a long press of OK on a channel or a folder → VPN, or on the WebUI.
+- **VPN groups:** VPN connections can be grouped, each group with its own order, set by dragging on the WebUI; the first one is the group's VPN. A folder's group passes to its channels.
+- **VPN picker on the WebUI:** the VPN button in the header opens a window where you can search your VPNs, pick one, also from a group, put a group in order, or switch the VPN off, without leaving the page. A VPN you switched off by hand stays off.
+- **NordVPN profiles:** with an access token made in your Nord Account the app makes the VPN profiles itself: the recommended servers of the countries you tick, or the cities and servers you choose. NordVPN has a menu of its own, in the app and on the WebUI.
+- **VPN test:** measures every channel, channels from web pages too, and its suggested order can be applied after saving as well.
+
+### Subtitle translation with its own voice
+
+- **One page for everything:** Quick settings → Subtitle translation has the subtitle to translate, the translator, its model, the language, the output, and the voice that reads the subtitles aloud (Google, Soniox or the device's own). It works for films and for live captions, and the voice is set apart from the AI voice translator's. The WebUI has the same settings on its Subtitle translation tab.
+- **What is on shows at the top:** Quick settings have a switch each for the AI voice translator and the AI subtitle translator. While one of them runs, only its own settings can be changed; the others are grey, with a line saying why.
+- **Subtitles read aloud, at an even pace:** the voice keeps one calm tempo instead of hurrying and falling silent. How much earlier than its subtitle it starts is automatic, or your own value. A film's subtitles can be read aloud without translation too.
+
+### YouTube live channels
+
+- A channel with a YouTube address plays in the app, and Up or the CH buttons step through the list's YouTube channels. One that cannot be embedded opens in the YouTube app. The iptv-org and Free-TV searches mark the channels that have one.
+
+### Colours and size
+
+- **Colours on the TV's real picture (WebUI):** the Colors page shows what the TV shows right now (the video, an open menu or window) instead of sample pictures. Click an element on it to see its colours and change them; the TV follows at once, and keeps on screen what would otherwise hide itself.
+- **Many more elements have colours of their own:** the player's bar, panels and menus with their opacity, the dock, the selection in menus, pop-up windows, the seek bar, the quick list and the programme list. A text colour changes only text, a frame or a background only itself. On the WebUI the opacity can be typed, and codes are shown as HEX, RGB or HSL.
+- **Interface size:** the whole app larger or smaller (lists, boxes, text, windows and menus); the video and the subtitles stay as they are. On TV, Standard TV size gives a standard Android TV or Fire TV interface, also on a box that shows everything smaller. In Settings → Interface & controls → Layout & appearance → Size, and on the WebUI's Appearance page.
+
+### TV guide and channel lists
+
+- **EPG customization:** 26 details of a programme, each shown or hidden by itself, from the episode number to the cast, beside a sample that shows what a switch takes away. In the app's settings and on the WebUI, under TV guide → EPG customization. It replaces the EPG mode.
+- **Quick list with programme list (TV):** a second layout for the live player's quick channel list. The running programme shows under each channel's name with a large logo, and the focused channel's programmes appear beside the list at once; Right steps into them. Choose it in Settings → Playback & picture → Player → Player controls (Quick channel list), or on the same WebUI page.
+- **Channel info on a channel switch:** a tidier card in two fixed columns, so every detail is always at the same place. You can set how long it stays (2 to 30 seconds), put it in any of nine places, and arrange its details on a small picture of the card, in the app or on the WebUI. The folder's name can stand beside the playlist's, and a bitrate the stream does not tell is measured (≈).
+- **Quality versions:** a channel's 4K, HD and SD rows become one wherever they stand in the folder, not only next to each other. On the WebUI, Merge channels in Lists & folders shows the list the same way, and ▸ opens a channel's versions: drag them into order, and the top one starts.
+
+### Timeshift and rewind
+
+- **Timeshift asks first:** before anything that would end an unsaved timeshift (changing channels, leaving the player, a reminder, the WebUI), a window offers to save it, to save it and keep recording, or to stop without saving. With the Home button it is saved at once and goes on recording: come back and continue where you left off, or it stops by itself after three hours. Its buttons step forward too: -5m, -1m, -10s, +10s, +1m, +5m.
+- **Rewind:** where a live stream itself can be rewound, the player shows a Rewind button. It opens the seek bar, with pause and ±10 seconds; Live closes it.
+
+### Cloud sync and backup
+
+- **Cloud sync in the app:** every sync setting has its page in the app, matching the WebUI's tabs, and the storage can be set up there too. To add a device, scan the QR code with your phone, and the phone sends its settings over; every QR says which way it works.
+- **Backup of nearly everything:** colours and palettes, menus, sizes, remote buttons, playback and EPG settings, VPN groups and the VPNs of favorite folders, addons, sign-ins such as OpenSubtitles and Simkl, renamed channels, hand-picked EPG matches, Multiview and the viewing history. Make a new backup after updating: older files do not have these. What belongs to the device stays out, and the backup page lists it.
+- **Parts of a backup:** the WebUI saves and restores everything by default; "Only selected parts" opens a list to choose from.
+
+### Multiview
+
+- **Single-connection providers, all at once:** a layout can play every screen of a provider set to one connection together, as with 4+, instead of letting them take turns. Choose it per layout under Single-connection provider (Rotation or All at once). Pick it if your provider lets more than one stream in; if it does not, its screens report the provider busy.
+- **Overwrite a saved layout:** saving offers the layout on screen first and lists your saved layouts; a name already in use turns Save into Overwrite. The menu shows the name of the layout on screen.
+- **Fresher stills:** a screen that is not live shows a new picture at every keyframe, and the set interval is the longest a picture stands.
+
+## Added
+
+- **Remote: last channel on full screen:** a new action for the short or long press of any button under "Elsewhere (menus and lists)". Set on a long press of Back, holding Back in a menu or list opens your last channel on full screen. A "?" on the Remote control page tells what Default behavior does.
+- **AI subtitles:** Gemini Transcribe Live as a live model, and live AI without the relay on encrypted (AES-128) HLS channels and, where the provider allows two connections, on DASH channels. On the Streaming layout the AI subtitles button lists your presets, and pressing one starts the translation with it.
+- **Gemini live interpreter (experimental):** a voice-over that hears the programme and speaks the translation itself, up to about $2.2 an hour.
+- **Subtitles:** search in several languages at once, with the filters in one row; MP4 tracks show their names from the file, and tracks show the language name instead of a code. The custom subtitle file window can select, delete and sort. Subtitle timing is a small slider bar at the top of the screen instead of a window over half the picture.
+- **Live Sport:** the TV list shows the sport after the time, with its icon and name.
+- **My media:** the source windows have a Scan My media button, and a file played from one of its folders joins without a scan.
+- **Private lists:** a channel added by hand gets its EPG id and logo by itself when the match is clear. An address that answers with JSON plays with `#json` at its end, and the answer's other streams are in the player's Quality menu.
+- **On-screen notices:** the "Loading…" label and the refresh rate notice can be turned off.
+- **Error screen:** a Reload button, and it says when a server sent an empty playlist or a message instead of the stream, or a protected stream came without a licence.
+- **WebUI:** type a folder's number to move it, also to another page of the list. A "?" explains every field of subtitle translation and voice-over.
+
+## Changed
+
+- **WebUI, Lists & folders:** private lists open here too, with their Channels, + Add, Maintenance and Settings tabs. Moving, starring, hiding, editing or deleting a channel changes only its row, at once; the page does not reload and stays where you were.
+- **Changing channels:** the last picture stays until the next channel starts, also while the channel's address is looked up.
+- **"Unavailable"** shows only on a real error, not when a time limit runs out.
+- **Live captions:** their translation and its voice stay on after a Reload.
+- **Full screen:** stepping through live channels wraps around at the ends of the list, and so do the player's track menus.
+- **EPG view:** titles on up to two lines and a time bar under them; the grid's time bar shows the date and the day's name at midnight, and the side menu's date has the day's name too.
+- **Quick list:** longer programme descriptions, and long text on the focused row scrolls through.
+- **1080i:** an interlaced channel shows as 1080i with 50 fps (its fields), as other apps show it. The channel info shows 8-bit pictures too.
+- **Refresh rate:** switching on Android 8–10 too; Stream info's Display row shows the real output.
+- **Renamed folders:** renaming a private list folder that Favorites follow asks whether to rename it there too or stop following it.
+- **Cloud sync** also carries the source chosen for addon films.
+- **Settings:** Left steps onto the open page's own menu.
+- **AI costs:** the estimates count with Gemini's prices from January 1.
+
+## Fixed
+
+- Live HLS and DASH, protected channels, live captions, timeshift and recording sound, 1080i playback, EPG refresh and source order, VPN, proxies with a password, cloud sync, private lists, History, Move in lists, settings pages on TV, the WebUI's Overview and number fields, translations.
+
 ## 2.6.3 (4116)
 
 This release brings selectable player layouts — Floating dock, Cinema, Streaming and Classic+ — with every button free to move, native Usenet with your own indexers and SABnzbd, a built-in WireGuard VPN for folders, providers and servers, and private list favorites that collect channels and whole folders from any provider. Lists wrap around on TV, a new provider's live channels are ready first, and recordings and downloads can go to a USB drive.
